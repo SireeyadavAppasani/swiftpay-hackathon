@@ -1,6 +1,5 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
-import { uuidv4 } from 'https://jslib.k6.io/k6-utils/1.4.0/index.js';
 
 // Configuration for constant 250 TPS arrival rate
 export const options = {
@@ -9,9 +8,9 @@ export const options = {
       executor: 'constant-arrival-rate',
       rate: 250, // 250 transactions per second
       timeUnit: '1s',
-      duration: '2m', // Run for 2 minutes by default for verification (change as needed)
-      preAllocatedVUs: 100,
-      maxVUs: 500,
+      duration: '66m40s', // Run for 2 minutes by default for verification (change as needed)
+      preAllocatedVUs: 300,
+      maxVUs: 1000,
     },
   },
   thresholds: {
@@ -21,9 +20,9 @@ export const options = {
 };
 
 export default function () {
-  const transactionId = uuidv4();
-  const url = 'http://localhost:8080/v1/payments';
-  
+  const transactionId = `TXN-${Date.now()}-${Math.floor(Math.random() * 1000000)}`;
+  const url = 'http://host.docker.internal:8080/v1/payments';
+
   const payload = JSON.stringify({
     transactionId: transactionId,
     senderId: 'user1',
